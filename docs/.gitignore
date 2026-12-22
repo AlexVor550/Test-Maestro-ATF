@@ -1,0 +1,21 @@
+# Android applications
+*.apk
+*.aab
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Test reports and artifacts
+reports/*
+!reports/.gitkeep
+maestro-output/
+screenshots/
+videos/
+
+# Logs
+*.log

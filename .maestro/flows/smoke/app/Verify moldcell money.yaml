@@ -1,0 +1,9 @@
+appId: md.moldcell.selfservice
+---
+- tapOn:
+    id: "left_menu_roaming"
+- tapOn:
+    id: "roaming_user_status_switch"
+- tapOn:
+    id: "button1"
+- assertVisible: "Your activation request will be processed in maximum 2 working hours. Roaming tariffs and terms of use are available on www.moldcell.md"

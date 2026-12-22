@@ -1,0 +1,18 @@
+appId: md.moldcell.selfservice
+---
+- tapOn: 
+    text: "Restart Streak"
+    optional: true
+    label: "Restart giftbox"
+- tapOn:
+    id: "text_view_restart"
+    optional: true
+    label: "Restart a streak"
+- tapOn:
+    id: "text_view_mark"
+    optional: true
+    label: "Mark the day"
+- tapOn:
+    id: "image_view_close"
+    optional: true
+    label: "Close giftbox pop-up"

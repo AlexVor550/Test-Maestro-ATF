@@ -1,0 +1,9 @@
+appId: md.moldcell.selfservice
+---
+- tapOn:
+    id: "topbar_menu_button"
+- tapOn:
+    id: "left_menu_moldcell_money"
+- assertVisible:
+    id: "text_view_balance"
+

@@ -1,0 +1,14 @@
+appId: md.moldcell.selfservice
+---
+- tapOn:
+    id: "topbar_menu_button"
+- tapOn:
+    id: "left_menu_my_options"
+- tapOn:
+    id: "my_options_group_expand_101"
+- tapOn:
+    id: "my_options_detail_8134"
+- tapOn: "Activate"
+- tapOn:
+    id: "button1"
+- assertVisible: "The option will be activated shortly."

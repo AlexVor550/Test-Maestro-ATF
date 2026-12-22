@@ -1,0 +1,12 @@
+appId: md.moldcell.selfservice
+---
+- tapOn:
+    id: "topbar_menu_button"
+- tapOn:
+    id: "layout_user_profile"
+- tapOn: "GiftBox"
+- tapOn:
+    id: "switch_giftbox"
+- tapOn: "Ok"
+- assertVisible: "Congratulations"
+

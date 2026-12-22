@@ -1,0 +1,9 @@
+# Maestro workspace configuration.
+# Only files inside flows/smoke and flows/regression are discovered as test flows.
+# Reusable subflows and templates are intentionally kept outside these folders.
+flows:
+  - "flows/smoke/**"
+  - "flows/regression/**"
+
+executionOrder:
+  continueOnFailure: true

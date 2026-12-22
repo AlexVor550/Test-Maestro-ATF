@@ -1,0 +1,22 @@
+appId: md.moldcell.selfservice
+---
+- launchApp:
+    clearState: true
+
+- runFlow:
+    file: select_language_for_use.yaml
+- tapOn:
+    id: "login_input"
+- inputText: "79262233"
+- tapOn:
+    id: "password_input"
+- inputText: "Test2026"
+- tapOn:
+    id: "login_button"
+
+- runFlow: 
+    file: not_save_credentials.yaml
+- runFlow: 
+    file: giftbox_launch.yaml
+
+- assertVisible: "My account"

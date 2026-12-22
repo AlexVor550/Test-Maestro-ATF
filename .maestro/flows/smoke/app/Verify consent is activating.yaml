@@ -1,0 +1,13 @@
+appId: md.moldcell.selfservice
+---
+- tapOn:
+    id: "topbar_menu_button"
+- tapOn:
+    id: "left_menu_my_services"
+- tapOn: "Consents and preferences"
+- tapOn:
+    id: "my_services_service_9_0_megogo_30d_49_container"
+- tapOn:
+    id: "my_services_service_button_1_megogo_1d_toggle_switch"
+- tapOn: "Yes"
+- assertVisible: "The Megogo service has been successfully activated!"

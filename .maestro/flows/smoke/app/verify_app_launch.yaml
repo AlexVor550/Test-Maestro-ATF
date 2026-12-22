@@ -1,0 +1,26 @@
+appId: md.moldcell.selfservice
+name: Verify myMoldcell debug app can be launched
+tags:
+  - smoke
+  - android
+---
+- launchApp:
+    clearState: true
+
+- runFlow:
+    file: ../../../subflows/common/select_language_for_use.yaml
+- tapOn:
+    id: "login_input"
+- inputText: "79262233"
+- tapOn:
+    id: "password_input"
+- inputText: "Test2026"
+- tapOn:
+    id: "login_button"
+
+- runFlow: 
+    file: ../../../subflows/common/not_save_credentials.yaml
+- runFlow: 
+    file: ../../../subflows/common/giftbox_launch.yaml
+
+- assertVisible: "My account"

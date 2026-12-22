@@ -1,0 +1,4 @@
+appId: md.moldcell.selfservice.debug
+---
+- tapOn: "English"
+- tapOn: "Continue"

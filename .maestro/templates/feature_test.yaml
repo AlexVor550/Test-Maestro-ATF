@@ -1,0 +1,11 @@
+# TEMPLATE ONLY: copy into the matching flows/regression/<feature>/ folder.
+appId: md.moldcell.selfservice.debug
+name: Verify <business behavior>
+tags:
+  - regression
+  - <feature-tag>
+---
+- launchApp
+# Arrange: prepare the required app state using reusable subflows if needed.
+# Act: perform one primary business action.
+# Assert: verify the expected user-visible result and relevant negative behavior.
