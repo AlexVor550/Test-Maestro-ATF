@@ -45,14 +45,28 @@ jobs:
           script: |
             echo "Android Emulator is running"
 
+            echo "Available Android devices:"
             adb devices -l
 
-            adb shell getprop sys.boot_completed
+            echo "Waiting for Android device..."
+            adb wait-for-device
 
-            adb shell wm size
-            adb shell wm density
+            DEVICE=$(adb devices | awk 'NR > 1 && $2 == "device" {print $1; exit}')
 
-            adb logcat -d > artifacts/maestro/emulator-logcat.txt
+            if [ -z "$DEVICE" ]; then
+              echo "Android Emulator was not found"
+              exit 1
+            fi
+
+            echo "Using device: $DEVICE"
+
+            echo "Waiting for Android boot..."
+            adb -s "$DEVICE" shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+
+            adb -s "$DEVICE" shell wm size
+            adb -s "$DEVICE" shell wm density
+
+            adb -s "$DEVICE" logcat -d > artifacts/maestro/emulator-logcat.txt
 
       - name: Upload emulator diagnostics
         if: always()
