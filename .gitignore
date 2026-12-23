@@ -1,6 +1,5 @@
 
 # Android build files
-*.apk
 *.aab
 
 # Environment variables and secrets
