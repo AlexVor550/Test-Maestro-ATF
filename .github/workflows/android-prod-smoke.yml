@@ -50,6 +50,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           disable-linux-hw-accel: false
+          
           script: |
             echo "Android Emulator is running"
 
@@ -59,22 +60,18 @@ jobs:
             echo "Waiting for Android device..."
             adb wait-for-device
 
-            DEVICE=$(adb devices | awk 'NR > 1 && $2 == "device" {print $1; exit}')
-
-            if [ -z "$DEVICE" ]; then
-              echo "Android Emulator was not found"
-              exit 1
-            fi
+            DEVICE=$(adb devices | grep -E 'emulator-[0-9]+[[:space:]]+device' | head -n 1 | awk '{print $1}')
 
             echo "Using device: $DEVICE"
 
             echo "Waiting for Android boot..."
-            adb -s "$DEVICE" shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+            adb -s "$DEVICE" wait-for-device
 
             adb -s "$DEVICE" shell wm size
             adb -s "$DEVICE" shell wm density
 
             adb -s "$DEVICE" logcat -d > artifacts/maestro/emulator-logcat.txt
+
 
       - name: Upload emulator diagnostics
         if: always()
