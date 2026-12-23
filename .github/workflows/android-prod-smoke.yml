@@ -53,10 +53,10 @@ jobs:
           
           script: |
             echo "Android Emulator is running"
+
             echo "Available Android devices:"
             adb devices -l
 
-            echo "Waiting for Android device..."
             adb wait-for-device
 
             DEVICE=$(adb devices | grep -E 'emulator-[0-9]+[[:space:]]+device' | head -n 1 | awk '{print $1}')
@@ -64,22 +64,20 @@ jobs:
             echo "Using device: $DEVICE"
 
             echo "Waiting for Android boot..."
-            adb -s "$DEVICE" wait-for-device
+            adb -s "$DEVICE" shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
 
+            echo "Installing Production APK..."
+            adb -s "$DEVICE" install -r apk/myMoldcell-prod.apk
+
+            echo "Verifying installed application..."
+            adb -s "$DEVICE" shell pm list packages -3 | grep "md.moldcell.selfservice"
+
+            echo "Collecting emulator diagnostics..."
             adb -s "$DEVICE" shell wm size
             adb -s "$DEVICE" shell wm density
-
             adb -s "$DEVICE" logcat -d > artifacts/maestro/emulator-logcat.txt
 
-      - name: Install Production APK
-        run: |
-          echo "Installing Production APK..."
-
-          adb wait-for-device
-
-          adb install -r apk/myMoldcell-prod.apk
-
-          echo "APK installation completed"
+            echo "Production APK successfully installed"
 
       - name: Upload emulator diagnostics
         if: always()
