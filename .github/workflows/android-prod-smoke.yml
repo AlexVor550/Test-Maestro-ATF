@@ -53,7 +53,6 @@ jobs:
           
           script: |
             echo "Android Emulator is running"
-
             echo "Available Android devices:"
             adb devices -l
 
@@ -72,6 +71,15 @@ jobs:
 
             adb -s "$DEVICE" logcat -d > artifacts/maestro/emulator-logcat.txt
 
+      - name: Install Production APK
+        run: |
+          echo "Installing Production APK..."
+
+          adb wait-for-device
+
+          adb install -r apk/myMoldcell-prod.apk
+
+          echo "APK installation completed"
 
       - name: Upload emulator diagnostics
         if: always()
