@@ -1,7 +1,7 @@
 
 name: Android Production CI
 
-'on':
+on:
   push:
   workflow_dispatch:
 
@@ -10,8 +10,11 @@ permissions:
 
 jobs:
   android-infrastructure:
-    name: Setup Android Emulator
+    name: Install Production APK
     runs-on: ubuntu-latest
+
+    env:
+      PROD_APK_TAG: ${{ vars.PROD_APK_TAG }}
 
     steps:
       - name: Checkout repository
@@ -31,17 +34,28 @@ jobs:
       - name: Verify Maestro installation
         run: maestro --version
 
+      - name: Download Production APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$PROD_APK_TAG" ]; then
+            echo "PROD_APK_TAG variable is missing"
+            exit 1
+          fi
+
+          mkdir -p apk
+
+          gh release download "$PROD_APK_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "myMoldcell-prod.apk" \
+            --dir apk
+
+          ls -lh apk/myMoldcell-prod.apk
+
       - name: Create artifacts directory
         run: mkdir -p artifacts/maestro
 
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          ls -la /dev/kvm
-
-      - name: Start Android Emulator
+      - name: Start Android Emulator and Install APK
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -49,35 +63,20 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          disable-linux-hw-accel: false
-          
           script: |
             echo "Android Emulator is running"
 
-            echo "Available Android devices:"
             adb devices -l
 
-            adb wait-for-device
+            adb install -r apk/myMoldcell-prod.apk
 
-            DEVICE=$(adb devices | grep -E 'emulator-[0-9]+[[:space:]]+device' | head -n 1 | awk '{print $1}')
+            echo "Checking installed application"
+            adb shell pm list packages | grep "md.moldcell.selfservice"
 
-            echo "Using device: $DEVICE"
+            adb shell wm size
+            adb shell wm density
 
-            echo "Waiting for Android boot..."
-            adb -s "$DEVICE" shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
-
-            echo "Installing Production APK..."
-            adb -s "$DEVICE" install -r apk/myMoldcell-prod.apk
-
-            echo "Verifying installed application..."
-            adb -s "$DEVICE" shell pm list packages -3 | grep "md.moldcell.selfservice"
-
-            echo "Collecting emulator diagnostics..."
-            adb -s "$DEVICE" shell wm size
-            adb -s "$DEVICE" shell wm density
-            adb -s "$DEVICE" logcat -d > artifacts/maestro/emulator-logcat.txt
-
-            echo "Production APK successfully installed"
+            adb logcat -d > artifacts/maestro/emulator-logcat.txt
 
       - name: Upload emulator diagnostics
         if: always()
