@@ -47,10 +47,13 @@ jobs:
 
           gh release download "$PROD_APK_TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --pattern "myMoldcell-prod.apk" \
+            --pattern "app.50.apk" \
             --dir apk
 
+          mv apk/app.50.apk apk/myMoldcell-prod.apk
+
           ls -lh apk/myMoldcell-prod.apk
+
 
       - name: Create artifacts directory
         run: mkdir -p artifacts/maestro
