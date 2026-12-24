@@ -65,19 +65,22 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            echo "Android Emulator is running"
-
+            echo "Checking connected devices..."
             adb devices -l
 
+            echo "Waiting for emulator..."
+            adb wait-for-device
+
+            adb shell getprop sys.boot_completed
+
+            echo "Installing Production APK..."
             adb install -r apk/myMoldcell-prod.apk
 
-            echo "Checking installed application"
+            echo "Checking installed application..."
             adb shell pm list packages | grep "md.moldcell.selfservice"
-
-            adb shell wm size
-            adb shell wm density
 
             adb logcat -d > artifacts/maestro/emulator-logcat.txt
 
