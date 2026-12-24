@@ -85,10 +85,24 @@ jobs:
             echo "Installing Production APK..."
             adb install -r apk/myMoldcell-prod.apk
 
+            echo "Launching Production application..."
+
+            adb shell monkey -p md.moldcell.selfservice 1
+
+            sleep 10
+
+            echo "Checking application process..."
+
+            adb shell pidof md.moldcell.selfservice
+
+            echo "Application launch check completed"
+
             echo "Checking installed application..."
             adb shell pm list packages | grep "md.moldcell.selfservice"
 
             adb logcat -d > artifacts/maestro/emulator-logcat.txt
+
+      
 
       - name: Upload emulator diagnostics
         if: always()
