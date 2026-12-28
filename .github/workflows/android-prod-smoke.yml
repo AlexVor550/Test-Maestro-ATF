@@ -97,6 +97,10 @@ jobs:
 
             echo "Application launch check completed"
 
+            echo "Starting Maestro smoke tests..."
+
+            maestro --device emulator-5554 test .maestro/smoke
+
             echo "Checking installed application..."
             adb shell pm list packages | grep "md.moldcell.selfservice"
 
