@@ -97,7 +97,13 @@ maestro test .maestro/flows/smoke/app/verify_app_launch.yaml
 - Login/OTP/biometric subflows нужно реализовать после фиксации реального пользовательского пути и тестовых условий.
 - CI/CD (GitHub Actions, GitLab CI или корпоративный runner) добавляется отдельным этапом после того, как локальные Smoke и Regression стабильно запускаются.
 
-## 7. Документация Maestro
+## 7. Скриншоты и диагностика в CI
+
+Maestro сохраняет скриншоты и другие материалы запуска в каталог, указанный через `--test-output-dir`. В GitHub Actions smoke-тесты складывают их в `artifacts/maestro-results/` вместе с JUnit-отчётом и логом Maestro. Шаг загрузки артефактов выполняется даже при ошибке теста.
+
+Чтобы посмотреть экран в момент ошибки: откройте завершённый запуск workflow в GitHub Actions, скачайте артефакт `maestro-smoke-results` и найдите PNG-файлы скриншотов рядом с `report.xml`. Для системных логов Android скачайте `android-emulator-diagnostics`.
+
+## 8. Документация Maestro
 
 - Workspace configuration: https://docs.maestro.dev/maestro-flows/workspace-management/project-configuration
 - Test discovery and tags: https://docs.maestro.dev/maestro-flows/workspace-management/test-discovery-and-tags
