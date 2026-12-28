@@ -99,14 +99,19 @@ jobs:
 
             echo "Starting Maestro smoke tests..."
 
-            maestro --device emulator-5554 test .maestro/flows/smoke/app
+            mkdir -p artifacts/maestro-results
 
-            echo "Checking installed application..."
-            adb shell pm list packages | grep "md.moldcell.selfservice"
+            maestro --device emulator-5554 test \
+              --test-output-dir=artifacts/maestro-results \
+              --debug-output=artifacts/maestro-results \
+              --format=junit \
+              --output=artifacts/maestro-results/report.xml \
+              .maestro/flows/smoke/app
 
-            adb logcat -d > artifacts/maestro/emulator-logcat.txt
+                    echo "Checking installed application..."
+                    adb shell pm list packages | grep "md.moldcell.selfservice"
 
-      
+                    adb logcat -d > artifacts/maestro/emulator-logcat.txt
 
       - name: Upload emulator diagnostics
         if: always()
