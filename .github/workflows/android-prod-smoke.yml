@@ -103,13 +103,7 @@ jobs:
             test -d "$GITHUB_WORKSPACE/.maestro/flows/smoke/app"
             find "$GITHUB_WORKSPACE/.maestro/flows/smoke/app" -maxdepth 1 -type f -name '*.yaml' -print
 
-            if maestro --device=emulator-5554 test --test-output-dir="$GITHUB_WORKSPACE/artifacts/maestro-results" --debug-output="$GITHUB_WORKSPACE/artifacts/maestro-results" --format=junit --output="$GITHUB_WORKSPACE/artifacts/maestro-results/report.xml" "$GITHUB_WORKSPACE/.maestro/flows/smoke/app" > artifacts/maestro-results/maestro-console.log 2>&1; then
-              cat artifacts/maestro-results/maestro-console.log
-            else
-              maestro_status=$?
-              cat artifacts/maestro-results/maestro-console.log
-              exit "$maestro_status"
-            fi
+            maestro --device=emulator-5554 test --test-output-dir="$GITHUB_WORKSPACE/artifacts/maestro-results" --debug-output="$GITHUB_WORKSPACE/artifacts/maestro-results" --format=junit --output="$GITHUB_WORKSPACE/artifacts/maestro-results/report.xml" "$GITHUB_WORKSPACE/.maestro/flows/smoke/app"
 
                     echo "Checking installed application..."
                     adb shell pm list packages | grep "md.moldcell.selfservice"
