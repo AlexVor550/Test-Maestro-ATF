@@ -15,6 +15,7 @@ tags:
 - tapOn:
     id: "password_input"
 - inputText: "Test2026"
+- hideKeyboard
 - tapOn:
     id: "login_button"
 
