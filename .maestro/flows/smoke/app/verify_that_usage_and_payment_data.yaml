@@ -1,5 +1,8 @@
 appId: md.moldcell.selfservice
 ---
+
+- runFlow:
+    file: verify_app_launch.yaml
 - tapOn:
     id: "topbar_menu_button"
 - tapOn:

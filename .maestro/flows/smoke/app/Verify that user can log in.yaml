@@ -1,4 +1,0 @@
-appId: md.moldcell.selfservice
----
-- launchApp:
-    clearState: true

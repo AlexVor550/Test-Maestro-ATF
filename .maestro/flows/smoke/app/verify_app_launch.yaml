@@ -11,7 +11,7 @@ tags:
     file: ../../../subflows/common/select_language_for_use.yaml
 - tapOn:
     id: "login_input"
-- inputText: "79262233"
+- inputText: "76001942"
 - tapOn:
     id: "password_input"
 - inputText: "Test2026"

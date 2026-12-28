@@ -1,10 +1,7 @@
 appId: md.moldcell.selfservice
 ---
-- launchApp:
-    clearState: true
 - runFlow:
-    file: ../../../subflows/common/login_in_app.yaml
-
+    file: verify_app_launch.yaml
 - tapOn:
     id: "left_menu_online_payment"
 - assertVisible: "Total balance"

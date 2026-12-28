@@ -1,5 +1,7 @@
 appId: md.moldcell.selfservice
 ---
+- runFlow:
+    file: verify_app_launch.yaml
 - tapOn:
     id: "left_menu_roaming"
 - tapOn:
